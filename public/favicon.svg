@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" role="img" aria-label="ASCII PASSTHRU">
+  <rect width="32" height="32" rx="7" fill="#0b1020"/>
+  <rect x="5" y="4" width="22" height="24" rx="3" fill="#141b30" stroke="#7ea2ff" stroke-width="1.2"/>
+  <text x="16" y="13" text-anchor="middle" font-family="Consolas,monospace" font-size="5.2" font-weight="700" fill="#39ff88">.@#</text>
+  <text x="16" y="19.5" text-anchor="middle" font-family="Consolas,monospace" font-size="5.2" font-weight="700" fill="#ff5ad9">+□◎</text>
+  <text x="16" y="25.5" text-anchor="middle" font-family="Consolas,monospace" font-size="5.2" font-weight="700" fill="#7ea2ff">:::.</text>
+</svg>

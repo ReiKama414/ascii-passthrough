@@ -1,0 +1,10 @@
+import { chromium } from 'playwright-core';
+import os from 'os'; import path from 'path';
+const exe = path.join(os.homedir(), 'AppData/Local/ms-playwright/chromium_headless_shell-1254/chrome-headless-shell-win64/chrome-headless-shell.exe');
+const b = await chromium.launch({ executablePath: exe, args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] });
+const pg = await (await b.newContext({ viewport: { width: 900, height: 700 } })).newPage();
+const errs = []; pg.on('pageerror', e => errs.push(String(e)));
+await pg.goto('http://localhost:5173/'); await pg.waitForTimeout(800);
+await pg.evaluate(() => { const e = window.__ascii; e.playShow(false); e.setParams({ cols: 16, mode: 4, charset: ' .+×○□△◇★♥⬡▲◆', glow: 0.5 }); });
+await pg.waitForTimeout(500); await pg.screenshot({ path: process.argv[2] });
+console.log(errs); await b.close();

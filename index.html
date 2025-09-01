@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>ASCII PASSTHRU — Interactive 3D ASCII Card Compositor</title>
+  <meta name="description" content="ASCII PASSTHRU is an interactive ASCII compositor on a collectible 3D card: live sources become glyph grids you can tilt, zoom, recolor, and export." />
+  <meta name="author" content="ReiKama414" />
+  <meta name="theme-color" content="#0b1020" />
+  <meta name="color-scheme" content="dark light" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <meta name="keywords" content="ASCII, compositor, Three.js, WebGL, 3D card, glyph art, interactive, PASSTHRU" />
+  <link rel="canonical" href="https://reikama414.github.io/ascii-passthrough/" />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="ASCII PASSTHRU" />
+  <meta property="og:locale" content="en_US" />
+  <meta property="og:locale:alternate" content="zh_TW" />
+  <meta property="og:url" content="https://reikama414.github.io/ascii-passthrough/" />
+  <meta property="og:title" content="ASCII PASSTHRU — Interactive 3D ASCII Card Compositor" />
+  <meta property="og:description" content="Live sources become glyph grids on a physical 3D card. Tilt, zoom, recolor, swap tiles, and save a PNG." />
+  <meta property="og:image" content="https://reikama414.github.io/ascii-passthrough/og.png" />
+  <meta property="og:image:type" content="image/png" />
+  <meta property="og:image:width" content="1920" />
+  <meta property="og:image:height" content="1008" />
+  <meta property="og:image:alt" content="ASCII PASSTHRU collectible card with neon glyph compositor screen" />
+
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="ASCII PASSTHRU — Interactive 3D ASCII Card Compositor" />
+  <meta name="twitter:description" content="Live sources become glyph grids on a physical 3D card. Tilt, zoom, recolor, swap tiles, and save a PNG." />
+  <meta name="twitter:image" content="https://reikama414.github.io/ascii-passthrough/og.png" />
+  <meta name="twitter:image:alt" content="ASCII PASSTHRU collectible card with neon glyph compositor screen" />
+
+  <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="./og.png" />
+  <link rel="manifest" href="./site.webmanifest" />
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "ASCII PASSTHRU",
+    "url": "https://reikama414.github.io/ascii-passthrough/",
+    "description": "Interactive ASCII compositor on a collectible 3D card: live sources become glyph grids you can tilt, zoom, recolor, and export.",
+    "applicationCategory": "MultimediaApplication",
+    "operatingSystem": "Any",
+    "browserRequirements": "Requires WebGL and JavaScript",
+    "inLanguage": ["en", "zh-Hant"],
+    "datePublished": "2025-09-01",
+    "dateModified": "2025-09-01",
+    "isAccessibleForFree": true,
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    },
+    "author": {
+      "@type": "Person",
+      "name": "ReiKama414",
+      "url": "https://reikama414.vercel.app/"
+    },
+    "creator": {
+      "@type": "Person",
+      "name": "ReiKama414",
+      "url": "https://github.com/ReiKama414"
+    },
+    "image": "https://reikama414.github.io/ascii-passthrough/og.png",
+    "license": "https://github.com/ReiKama414/ascii-passthrough/blob/main/LICENSE"
+  }
+  </script>
+</head>
+<body>
+  <noscript>
+    <main style="margin:0;min-height:100vh;display:grid;place-items:center;padding:2rem;font-family:Segoe UI,system-ui,sans-serif;background:#0b1020;color:#e8ecf4;text-align:center">
+      <div>
+        <h1 style="margin:0 0 .5rem;font-size:1.5rem">ASCII PASSTHRU</h1>
+        <p style="margin:0;max-width:36rem;line-height:1.5;color:#9aa6c4">Enable JavaScript to run the interactive 3D ASCII card compositor.</p>
+      </div>
+    </main>
+  </noscript>
+  <div id="root"></div>
+  <script type="module" src="/src/main.tsx"></script>
+</body>
+</html>

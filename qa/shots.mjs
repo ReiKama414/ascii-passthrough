@@ -1,0 +1,21 @@
+import { chromium } from 'playwright-core';
+import os from 'os'; import path from 'path';
+const out = process.argv[2];
+const exe = path.join(os.homedir(), 'AppData/Local/ms-playwright/chromium_headless_shell-1254/chrome-headless-shell-win64/chrome-headless-shell.exe');
+const b = await chromium.launch({ executablePath: exe, args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] });
+const ctx = await b.newContext({ viewport: { width: 540, height: 960 }, deviceScaleFactor: 1, recordVideo: { dir: out, size: { width: 540, height: 960 } } });
+const pg = await ctx.newPage();
+const errs = []; pg.on('console', m => { if (m.type() === 'error' || m.type()==='warning') errs.push(m.text()); }); pg.on('pageerror', e => errs.push(String(e)));
+await pg.goto('http://localhost:5173/'); await pg.waitForTimeout(1500);
+await pg.click('.toggle'); await pg.waitForTimeout(500);
+const shot = async n => { await pg.screenshot({ path: `${out}/${n}.png` }); };
+await shot('01_default');
+await pg.click('.toggle'); await pg.waitForTimeout(400);
+await pg.getByRole('button', { name: 'lotus' }).click().catch(()=>{});
+await pg.click('.toggle'); await pg.getByRole('button', { name: 'lotus' }).click(); await pg.click('.toggle'); await pg.waitForTimeout(600); await shot('02_lotus');
+// drag orbit
+await pg.mouse.move(270, 400); await pg.mouse.down(); await pg.mouse.move(380, 420, { steps: 8 }); await shot('03_drag'); await pg.mouse.up(); await pg.waitForTimeout(800);
+await pg.mouse.dblclick(270, 400); await pg.waitForTimeout(900); await shot('04_closeup'); await pg.mouse.dblclick(270, 400); await pg.waitForTimeout(700);
+console.log(JSON.stringify(await pg.evaluate(() => window.__ascii.state())));
+console.log('ERRS', errs.slice(0, 8));
+await ctx.close(); await b.close();

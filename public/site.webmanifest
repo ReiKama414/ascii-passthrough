@@ -1,0 +1,25 @@
+{
+  "name": "ASCII PASSTHRU",
+  "short_name": "PASSTHRU",
+  "description": "Interactive ASCII compositor on a collectible 3D card.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#0b1020",
+  "theme_color": "#0b1020",
+  "lang": "en",
+  "icons": [
+    {
+      "src": "favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "og.png",
+      "sizes": "1920x1008",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}
